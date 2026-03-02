@@ -1,0 +1,17 @@
+/mnt/d/Full Stack Blockchain development/NoFeeSwapAssignmentSecond/core/echidna/EchidnaSanityCheck.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.28;
+  3 |     | 
+  4 | *r  | contract EchidnaSanityCheck {
+  5 | *   |     int256 public x;
+  6 |     | 
+  7 |     |     // Fuzzable input
+  8 | *   |     function setX(int256 _x) public {
+  9 | *   |         x = _x;
+ 10 |     |     }
+ 11 |     | 
+ 12 |     |     function echidna_xNonNegative() public view returns (bool) {
+ 13 |     |         return x >= 0;
+ 14 |     |     }
+ 15 |     | }
+

@@ -1,0 +1,58 @@
+Echidna Test Files Documentation
+--------------------------------
+
+1. EchidnaSanityCheck.sol
+   - Python Function: N/A
+   - Purpose: Simple sanity check to ensure Echidna setup and environment are working correctly.
+
+2. EchidnaLogOffsetTest.sol
+   - Python Function: test_readInitializeInvalidOffset
+   - Purpose: Ensures invalid log offsets in 'initialize' revert correctly.
+
+3. EchidnaTagsoutofOrderTest.sol
+   - Python Function: test_readInitializeInputTagsOutOfOrder
+   - Purpose: Checks that 'tag1 > tag0'; reverts if tags are out of order.
+
+4. EchidnaInvalidPortionTest.sol
+   - Python Function: test_readInitializeInputInvalidPortion
+   - Purpose: Validates that 'poolGrowthPortion <= oneX47'; reverts if invalid.
+
+5. EchidnaCurveZeroTest.sol
+   - Python Function: test_readInitializeInputCurveZero
+   - Purpose: Checks that curve length is non-zero; reverts if 'curveByteCount < 32'.
+
+6. EchidnaHookDataTest.sol
+   - Python Function: test_readInitializeInputLongHookData
+   - Purpose: Ensures hookDataByteCount does not exceed uint16.max; reverts if too long.
+
+7. EchidnaInvalidLogPriceTest.sol
+   - Python Function: test_readModifyPositionInputInvalidLogPrices
+   - Purpose: Validates logPriceMin and logPriceMax in 'modifyPosition'; reverts if out of range.
+
+8. EchidnaInvalidSharesTest.sol
+   - Python Function: test_readModifyPositionInputInvalidShares
+   - Purpose: Checks shares in 'modifyPosition' are non-zero and within int128 limits.
+
+9. EchidnaHookDataFuzzTest.sol
+   - Python Function: test_readModifyPositionInputHookDataTooLong
+   - Purpose: Fuzz test for modifyPosition hookData length; reverts if too long.
+
+10. EchidnaRandomDonateInvalidSharesTest.sol
+    - Python Function: test_readDonateInputInvalidShares
+    - Purpose: Ensures shares in 'donate' are greater than zero and within int128 limits.
+
+11. EchidnaRandomDonateHookDataTest.sol
+    - Python Function: test_readDonateInputHookDataTooLong
+    - Purpose: Fuzz test for 'donate' hookData length; reverts if too long.
+
+12. EchidnaModifyKernelHookDataTest.sol
+    - Python Function: test_readModifyKernelInputLongHookData
+    - Purpose: Checks 'modifyKernel' hookDataByteCount does not exceed uint16.max; reverts if too long.
+
+13. EchidnaModifyPoolGrowthPortionTest.sol
+    - Python Function: test_readModifyPoolGrowthPortionInputInvalid
+    - Purpose: Validates 'poolGrowthPortion <= oneX47' in modifyPoolGrowthPortion.
+
+14. EchidnaSwapHookDataFuzzTest.sol
+    - Python Function: test_readSwapInputHookDataTooLong
+    - Purpose: Fuzz test for 'swap' hookData length; reverts if too long.
